@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAS Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Background grid pattern */
+        .background-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* Concentric circles container */
+        .circles-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate-circles 120s linear infinite;
+        }
+
+        .circle {
+            position: absolute;
+            border: 1px solid white;
+            border-radius: 50%;
+            opacity: 0.03;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            animation: pulse-circle 8s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            animation: pulse-circle 10s ease-in-out infinite;
+        }
+
+        .circle-3 {
+            width: 600px;
+            height: 600px;
+            animation: pulse-circle 12s ease-in-out infinite;
+        }
+
+        .circle-4 {
+            width: 800px;
+            height: 800px;
+            animation: pulse-circle 14s ease-in-out infinite;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            animation: float-particle 10s ease-in-out infinite;
+        }
+
+        /* Overhead light */
+        .overhead-light {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 256px;
+            height: 256px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(40px);
+            animation: pulse-light 4s ease-in-out infinite;
+        }
+
+        /* Main content container */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 1rem;
+            animation: fade-in 2s ease-in-out;
+        }
+
+        /* Top symbol */
+        .top-symbol {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+            animation: pulse-symbol 6s ease-in-out infinite;
+        }
+
+        /* Title */
+        h1 {
+            margin-bottom: 5rem;
+            font-size: 3rem;
+            letter-spacing: 0.5em;
+            animation: pulse-title 6s ease-in-out infinite;
+        }
+
+        /* Countdown container */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .time-box {
+            padding: 2rem 1.5rem;
+            min-width: 100px;
+        }
+
+        .time-value {
+            font-size: 3.75rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            opacity: 0.5;
+        }
+
+        .divider {
+            height: 5rem;
+            width: 1px;
+            background-color: white;
+            opacity: 0.2;
+        }
+
+        /* Bottom ornament */
+        .bottom-ornament {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            animation: pulse-ornament 8s ease-in-out infinite;
+        }
+
+        .ornament-dot {
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            animation: pulse-dot 3s ease-in-out infinite;
+        }
+
+        /* Mysterious message */
+        .mysterious-message {
+            margin-top: 3rem;
+            letter-spacing: 0.4em;
+            font-size: 0.75rem;
+            opacity: 0.3;
+            animation: pulse-message 5s ease-in-out infinite;
+        }
+
+        /* Corner ornaments */
+        .corner-ornament {
+            position: absolute;
+            opacity: 0.2;
+            animation: pulse-corner 7s ease-in-out infinite;
+        }
+
+        .corner-top-left {
+            top: 2rem;
+            left: 2rem;
+        }
+
+        .corner-top-right {
+            top: 2rem;
+            right: 2rem;
+            transform: rotate(90deg);
+        }
+
+        .corner-bottom-left {
+            bottom: 2rem;
+            left: 2rem;
+            transform: rotate(-90deg);
+        }
+
+        .corner-bottom-right {
+            bottom: 2rem;
+            right: 2rem;
+            transform: rotate(180deg);
+        }
+
+        /* Vignette effect */
+        .vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        /* Expired state */
+        .expired-message {
+            font-size: 4rem;
+            letter-spacing: 0.3em;
+            animation: fade-in 2s ease-in-out, flicker-text 3s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rotate-circles {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse-circle {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(-20px);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateY(20px);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes pulse-light {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes pulse-symbol {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes pulse-title {
+            0%, 100% {
+                opacity: 1;
+                letter-spacing: 0.5em;
+            }
+            50% {
+                opacity: 0.8;
+                letter-spacing: 0.52em;
+            }
+        }
+
+        @keyframes pulse-ornament {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes pulse-message {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes pulse-corner {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes flicker-text {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes float-box {
+            0%, 100% {
+                transform: translateY(-3px);
+            }
+            50% {
+                transform: translateY(0px);
+            }
+        }
+
+        .time-box-1 { animation: float-box 6s ease-in-out infinite; }
+        .time-box-2 { animation: float-box 6s ease-in-out 0.2s infinite; }
+        .time-box-3 { animation: float-box 6s ease-in-out 0.4s infinite; }
+        .time-box-4 { animation: float-box 6s ease-in-out 0.6s infinite; }
+
+        .ornament-dot:nth-child(1) { animation-delay: 0s; }
+        .ornament-dot:nth-child(2) { animation-delay: 0.2s; }
+        .ornament-dot:nth-child(3) { animation-delay: 0.4s; }
+        .ornament-dot:nth-child(4) { animation-delay: 0.6s; }
+        .ornament-dot:nth-child(5) { animation-delay: 0.8s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 3rem;
+            }
+
+            .time-value {
+                font-size: 2.5rem;
+            }
+
+            .time-box {
+                min-width: 80px;
+                padding: 1.5rem 1rem;
+            }
+
+            .countdown {
+                gap: 1rem;
+            }
+
+            .time-unit {
+                gap: 1rem;
+            }
+
+            .divider {
+                display: none;
+            }
+
+            .expired-message {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="background-pattern">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                    <path d="M 100 0 L 0 0 0 100" fill="none" stroke="white" stroke-width="0.5"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
+
+    <!-- Concentric circles -->
+    <div class="circles-container">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+        <div class="circle circle-4"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div id="particles"></div>
+
+    <!-- Overhead light -->
+    <div class="overhead-light"></div>
+
+    <!-- Main content -->
+    <div id="app" class="main-content">
+        <!-- Top symbol -->
+        <div class="top-symbol">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="38" stroke="white" stroke-width="1" opacity="0.5"/>
+                <circle cx="40" cy="40" r="30" stroke="white" stroke-width="0.5" opacity="0.3"/>
+                <path d="M40 10 L40 70 M10 40 L70 40" stroke="white" stroke-width="0.5" opacity="0.4"/>
+                <path d="M20 20 L60 60 M60 20 L20 60" stroke="white" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+        </div>
+
+        <!-- Title -->
+        <h1>NAS CORPORATION</h1>
+
+        <!-- Countdown -->
+        <div class="countdown">
+            <div class="time-unit">
+                <div class="time-box time-box-1">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">DAYS</div>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="time-unit">
+                <div class="time-box time-box-2">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">HRS</div>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="time-unit">
+                <div class="time-box time-box-3">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">MINS</div>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="time-unit">
+                <div class="time-box time-box-4">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">SECS</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom ornament -->
+        <div class="bottom-ornament">
+            <div class="ornament-dot"></div>
+            <div class="ornament-dot"></div>
+            <div class="ornament-dot"></div>
+            <div class="ornament-dot"></div>
+            <div class="ornament-dot"></div>
+        </div>
+
+        <!-- Mysterious message -->
+        <p class="mysterious-message">THE AWAITED MOMENT APPROACHES</p>
+    </div>
+
+    <!-- Corner ornaments -->
+    <div class="corner-ornament corner-top-left">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0 L40 0 L40 40" stroke="white" stroke-width="0.5"/>
+            <path d="M10 0 L10 10 L0 10" stroke="white" stroke-width="0.5"/>
+        </svg>
+    </div>
+    <div class="corner-ornament corner-top-right">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0 L40 0 L40 40" stroke="white" stroke-width="0.5"/>
+            <path d="M10 0 L10 10 L0 10" stroke="white" stroke-width="0.5"/>
+        </svg>
+    </div>
+    <div class="corner-ornament corner-bottom-left">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0 L40 0 L40 40" stroke="white" stroke-width="0.5"/>
+            <path d="M10 0 L10 10 L0 10" stroke="white" stroke-width="0.5"/>
+        </svg>
+    </div>
+    <div class="corner-ornament corner-bottom-right">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0 L40 0 L40 40" stroke="white" stroke-width="0.5"/>
+            <path d="M10 0 L10 10 L0 10" stroke="white" stroke-width="0.5"/>
+        </svg>
+    </div>
+
+    <!-- Vignette -->
+    <div class="vignette"></div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${5 + Math.random() * 5}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Countdown functionality
+        const targetDate = new Date('November 10, 2025 00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('app').innerHTML = `
+                    <div class="expired-message">THE DAWN HAS COME</div>
+                `;
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
